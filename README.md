@@ -49,18 +49,18 @@ For Annotated Transcripts, `TL` is replaced with `ATL{ANNOTATION_LENGTH}`.
 ## Training
 Once `data/` is populated, you can train a Self-Proving GPT via Transcript Learning:
 ```bash
-python spm/train.py --data DATASET_NAME
+python spm/train.py --data DATASET_NAME --device DEVICE --epochs EPOCHS
 ```
 where `DATASET_NAME` is the name of the dataset you want to use.
 ### Example
 To train on about 10 million samples with an upper bound of 10,000 encoded in base 210:
 ```bash
-python spm/train.py --data TL_1e4_m1e7_b210
+python spm/train.py --data TL_1e4_m1e7_b210 --device cuda --epochs 10
 ```
 ### Useful arguments
 - `--help`: Show all arguments.
-- `--device DEVICE`: Specify the device to train on (`cpu` or `cuda`).
-- `--epochs EPOCHS`: Number of epochs to train. Each epoch looks at a number of samples equal to the dataset size.
+- `--device DEVICE`: Specify the device to train on (`cpu` or `cuda`). Required.
+- `--epochs EPOCHS`: Number of epochs to train. Each epoch looks at a number of samples equal to the dataset size. Required.
 - `--data DATA, -d DATA`: Name of the dataset to use.
 - `--seed SEED`: Set random seed
 - `--save_iters SAVE_ITERS [SAVE_ITERS ...]`:
